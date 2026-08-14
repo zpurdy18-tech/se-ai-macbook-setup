@@ -1,0 +1,60 @@
+{
+  "messages": [
+    {
+      "provider": "gmail",
+      "id": "g1",
+      "from": "Titan Sports Agency <partnerships@titansportsagency-demo.example>",
+      "subject": "Athlete branding discussion \u2014 next steps",
+      "snippet": "Following up on the Apex Footwear campaign timeline and budget numbers.",
+      "important": true
+    },
+    {
+      "provider": "gmail",
+      "id": "g2",
+      "from": "Professor Smith <smith@morehouse-demo.example>",
+      "subject": "Assignment update \u2014 Sports Marketing",
+      "snippet": "Reading response deadline moved up, see syllabus note.",
+      "important": true
+    },
+    {
+      "provider": "gmail",
+      "id": "g3",
+      "from": "Campus Recreation <recreation@morehouse-demo.example>",
+      "subject": "Gym hours this week",
+      "snippet": "Updated hours for the fitness center this week only.",
+      "important": false
+    },
+    {
+      "provider": "gmail",
+      "id": "g4",
+      "from": "Newsletter <news@sportsbiz-demo.example>",
+      "subject": "This week in sports business",
+      "snippet": "Weekly roundup of sports marketing news.",
+      "important": false
+    },
+    {
+      "provider": "outlook",
+      "id": "o1",
+      "from": "Career Center <careers@morehouse-demo.example>",
+      "subject": "Internship contact \u2014 interview request",
+      "snippet": "A recruiter would like to schedule a call about a marketing internship.",
+      "important": true
+    },
+    {
+      "provider": "outlook",
+      "id": "o2",
+      "from": "Dana Whitfield <dana.whitfield@titansportsagency-demo.example>",
+      "subject": "Contract redline attached",
+      "snippet": "Please review the redlined agency agreement before Friday.",
+      "important": true
+    },
+    {
+      "provider": "outlook",
+      "id": "o3",
+      "from": "Bookstore <orders@campusbooks-demo.example>",
+      "subject": "Your order has shipped",
+      "snippet": "Textbook order confirmation.",
+      "important": false
+    }
+  ]
+}

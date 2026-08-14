@@ -1,0 +1,34 @@
+{
+  "tasks": [
+    {
+      "title": "Submit Sports Marketing reading response",
+      "due": "2026-08-16",
+      "importance": "high"
+    },
+    {
+      "title": "Reply to internship interview request",
+      "due": "2026-08-15",
+      "importance": "high"
+    },
+    {
+      "title": "Review Titan Sports Agency contract redline",
+      "due": "2026-08-17",
+      "importance": "high"
+    },
+    {
+      "title": "Gym \u2014 push day",
+      "due": "2026-08-14",
+      "importance": "medium"
+    },
+    {
+      "title": "Update LinkedIn with Apex Footwear campaign work",
+      "due": "2026-08-24",
+      "importance": "low"
+    },
+    {
+      "title": "Laundry / weekly reset",
+      "due": "2026-08-16",
+      "importance": "low"
+    }
+  ]
+}

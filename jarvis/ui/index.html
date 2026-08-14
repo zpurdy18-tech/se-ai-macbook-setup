@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>J.A.R.V.I.S.</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<div id="status-bar">
+  <div class="status-brand">J.A.R.V.I.S.</div>
+  <div class="status-chips">
+    <div class="chip" id="chip-online"><span class="dot"></span>ONLINE</div>
+    <div class="chip" id="chip-model">MODEL: --</div>
+    <div class="chip" id="chip-voice">VOICE: --</div>
+    <div class="chip" id="chip-mic">MIC: --</div>
+    <div class="chip" id="chip-data">DATA: --</div>
+  </div>
+</div>
+
+<div id="app">
+  <aside id="inspector">
+    <h2>Inspector</h2>
+    <div id="inspector-empty" class="muted">Select a node in the graph to inspect it.</div>
+    <div id="inspector-content" class="hidden">
+      <div class="insp-title" id="insp-title"></div>
+      <div class="insp-meta" id="insp-meta"></div>
+      <div class="insp-excerpt" id="insp-excerpt"></div>
+      <div class="insp-section">
+        <h3>Links</h3>
+        <ul id="insp-links"></ul>
+      </div>
+      <div class="insp-section">
+        <h3>Backlinks</h3>
+        <ul id="insp-backlinks"></ul>
+      </div>
+    </div>
+    <div class="insp-section">
+      <h3>Top Hubs</h3>
+      <ul id="insp-hubs"></ul>
+    </div>
+  </aside>
+
+  <main id="center">
+    <canvas id="graph-canvas"></canvas>
+    <div id="reactor">
+      <div class="reactor-ring ring-outer"></div>
+      <div class="reactor-ring ring-mid"></div>
+      <div class="reactor-core"></div>
+    </div>
+    <div id="caption" class="hidden"></div>
+    <div id="audio-bars" class="hidden">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </main>
+
+  <aside id="conversation">
+    <h2>Conversation</h2>
+    <div id="messages"></div>
+  </aside>
+</div>
+
+<div id="ask-bar">
+  <div id="example-prompt" class="muted"></div>
+  <form id="ask-form">
+    <button type="button" id="btn-mic" title="Microphone">MIC</button>
+    <button type="button" id="btn-mute" title="Mute JARVIS voice">MUTE</button>
+    <input id="ask-input" type="text" placeholder="Ask JARVIS..." autocomplete="off" />
+    <button type="button" id="btn-brief" title="Daily brief">BRIEF</button>
+    <button type="button" id="btn-plan" title="Plan today">PLAN</button>
+    <button type="button" id="btn-memory" title="Memory">MEMORY</button>
+    <button type="submit" id="btn-send">SEND</button>
+  </form>
+</div>
+
+<div id="onboarding-overlay" class="hidden">
+  <div id="onboarding-box">
+    <div id="onboarding-text"></div>
+    <textarea id="onboarding-input" rows="3" placeholder="Type your answer..."></textarea>
+    <div id="onboarding-actions">
+      <button id="onboarding-skip">Skip onboarding</button>
+      <button id="onboarding-next">Continue</button>
+    </div>
+  </div>
+</div>
+
+<script src="/graph.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
