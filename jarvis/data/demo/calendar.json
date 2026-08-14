@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Intro to Machine Learning",
+    "date": "2025-09-08",
+    "start": "10:00",
+    "end": "10:50"
+  },
+  {
+    "title": "Microeconomics",
+    "date": "2025-09-08",
+    "start": "09:30",
+    "end": "10:45"
+  },
+  {
+    "title": "American Literature 1900-Present",
+    "date": "2025-09-08",
+    "start": "14:30",
+    "end": "15:45"
+  },
+  {
+    "title": "OChem Lab",
+    "date": "2025-09-08",
+    "start": "16:00",
+    "end": "18:00"
+  },
+  {
+    "title": "ML Study Group",
+    "date": "2025-09-07",
+    "start": "18:00",
+    "end": "19:30"
+  }
+]

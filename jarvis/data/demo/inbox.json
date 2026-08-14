@@ -1,0 +1,42 @@
+[
+  {
+    "from": "prof.okafor@university.edu",
+    "subject": "ML Midterm room change",
+    "date": "2025-09-02",
+    "snippet": "Midterm moves to Baker Hall 200, same time.",
+    "read": false,
+    "matches_note": "ML Midterm"
+  },
+  {
+    "from": "reyes.lab@university.edu",
+    "subject": "Esterification lab safety reminder",
+    "date": "2025-09-04",
+    "snippet": "Goggles mandatory, report due the following Wednesday.",
+    "read": false,
+    "matches_note": "OChem Lab Report - Esterification"
+  },
+  {
+    "from": "econ-club@university.edu",
+    "subject": "Group project sign-up closes Friday",
+    "date": "2025-09-05",
+    "snippet": "Sign up for the Econ 1010 project groups before Friday 5pm.",
+    "read": false,
+    "matches_note": "Econ Group Project Proposal"
+  },
+  {
+    "from": "registrar@university.edu",
+    "subject": "Add/drop deadline reminder",
+    "date": "2025-09-01",
+    "snippet": "Last day to drop a class without a W is September 8.",
+    "read": true,
+    "matches_note": null
+  },
+  {
+    "from": "campus-jobs@university.edu",
+    "subject": "Work-study hours due",
+    "date": "2025-09-03",
+    "snippet": "Submit last week's work-study hours by Friday.",
+    "read": false,
+    "matches_note": null
+  }
+]

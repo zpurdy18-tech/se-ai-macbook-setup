@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>J.A.R.V.I.S.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<canvas id="graph-canvas"></canvas>
+
+<div class="app" id="app" data-state="idle">
+
+  <div class="header">
+    <div class="brand">J.A.R.V.I.S.
+      <span class="pill"><span class="dot good" id="online-dot"></span><span id="online-text">online</span></span>
+      <span class="pill" id="model-pill" style="display:none;"><span class="dot warn"></span>model offline</span>
+      <span class="pill" id="voice-pill" style="display:none;"><span class="dot warn"></span>voice offline</span>
+      <span class="pill" id="demo-pill" style="display:none;"><span class="dot"></span>demo data</span>
+    </div>
+    <div class="header-center" id="clock">--:--:--</div>
+    <div class="header-right">
+      <span class="pill" id="note-count-pill">0 notes indexed</span>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="column" id="left-column">
+      <div class="card" id="inspector-card">
+        <div class="card-title">Inspector</div>
+        <div id="inspector"><div class="empty">Click a node to inspect it.</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Top Hubs</div>
+        <div id="hubs"></div>
+      </div>
+    </div>
+
+    <div class="column" style="align-items:center; justify-content:flex-start; overflow:visible;">
+      <!-- center is the canvas behind everything; this column stays empty on purpose -->
+    </div>
+
+    <div class="column" id="right-column">
+      <div class="card">
+        <div class="card-title">Reactor</div>
+        <div class="reactor-wrap">
+          <div class="reactor"><div class="reactor-core" id="reactor-core"></div></div>
+          <div class="reactor-state" id="reactor-state">idle</div>
+          <div class="levels" id="levels"></div>
+          <div class="caption" id="caption"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Filters<span class="count" id="filter-total"></span></div>
+        <div id="filters"></div>
+      </div>
+      <div class="card" style="flex:1; display:flex; flex-direction:column; min-height:220px;">
+        <div class="card-title">Conversation
+          <span style="cursor:pointer;" id="clear-conv" title="Clear">clear</span>
+        </div>
+        <div id="conversation"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <button class="icon-btn" id="mic-btn" title="Mic (Space)">🎙</button>
+    <button class="icon-btn" id="mute-btn" title="Mute / barge-in (Esc)">🔇</button>
+    <button class="icon-btn" id="brief-btn" title="Brief me">📋</button>
+    <button class="icon-btn" id="plan-btn" title="Plan my day">🗓</button>
+    <button class="icon-btn" id="memory-btn" title="Memory">🧠</button>
+    <input type="text" id="ask-input" placeholder="Ask JARVIS…" />
+    <button class="icon-btn send-btn" id="send-btn" title="Send">➤</button>
+  </div>
+
+</div>
+
+<script src="graph.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
