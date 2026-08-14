@@ -25,6 +25,46 @@ Nothing else to install. If you skip the API keys, the app still runs:
 text chat works with keyword-only routing, and it says so on screen with a
 "model offline" / "voice offline" badge — it never fails silently.
 
+## Putting it on your Desktop / Dock
+
+Two ways to get a clickable icon, pick whichever you like — both open the
+same app in your default browser.
+
+### Option A: JARVIS.app (recommended)
+
+`JARVIS.app` in this folder is a real, double-clickable Mac app. It starts
+the server (if it isn't already running) and opens the UI — no Terminal
+needed after the one-time setup above.
+
+1. Do the `cp .env.example .env` setup above at least once (or just double-
+   click the app — it'll create `.env` from the example automatically if
+   it's missing, you'll just need to come back and add your keys).
+2. Double-click `JARVIS.app`. **First launch only:** macOS will refuse to
+   open it ("unidentified developer") because it isn't signed — right-click
+   (or Control-click) `JARVIS.app` → **Open** → **Open** in the dialog.
+   After that, double-clicking works normally.
+3. To put it on your **Desktop** or in the **Dock** without moving the real
+   file (it needs to stay inside `jarvis/` to find `agent/main.py`):
+   right-click `JARVIS.app` → **Make Alias**, then drag the alias
+   (`JARVIS.app alias`) to your Desktop, or drag `JARVIS.app` itself onto
+   the Dock to pin it there.
+4. To stop the server later: `./mac/stop_jarvis.sh`, or `killall python3`.
+
+If it ever won't start, it'll show you a dialog instead of failing
+silently — check `jarvis.log` in this folder for the details.
+
+### Option B: install it as a website (no Gatekeeper prompt)
+
+If you'd rather skip the unsigned-app step, Safari can pin the running site
+itself as an app-like icon:
+
+1. Start the server once (`python3 agent/main.py`, or Option A above).
+2. Open http://localhost:8420 in **Safari**.
+3. **File → Add to Dock** (Safari 17+ / macOS Sonoma and later). It gets
+   its own icon and opens in its own window, no browser chrome, just like a
+   native app — but the Python server still needs to be running in the
+   background first (Option A is what starts it for you).
+
 ## The demo switch
 
 `JARVIS_DEMO` in `.env` (default `1`) controls everything `agent/data.py`
@@ -70,9 +110,11 @@ jarvis/
 │   ├── voice.py     ElevenLabs speech in and out — the API key never reaches the browser
 │   ├── memory.py    writes to memory/ and nowhere else
 │   └── prompt.md    the system prompt
-├── ui/              index.html, app.js, graph.js, styles.css
+├── ui/              index.html, app.js, graph.js, styles.css, assets/, manifest.json
 ├── data/            demo fixtures + generate_demo.py
 ├── memory/          one markdown file per remembered fact (gitignored)
+├── mac/             make_icon.py, AppIcon.icns, stop_jarvis.sh
+├── JARVIS.app/       double-clickable launcher (see "Putting it on your Desktop / Dock")
 ├── CLAUDE.md        who Zane is — loaded every session
 ├── .env             keys, gitignored, chmod 600
 └── README.md

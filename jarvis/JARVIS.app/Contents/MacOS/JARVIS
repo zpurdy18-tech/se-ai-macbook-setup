@@ -1,0 +1,72 @@
+#!/bin/bash
+# Launcher for the JARVIS.app bundle. Starts the local Python server if it
+# isn't already running, then opens the UI in the default browser.
+#
+# This script finds the jarvis/ project directory relative to its own
+# location, so JARVIS.app must stay inside (or be aliased from inside) the
+# jarvis/ folder — see README.md for how to put an alias on the Desktop.
+
+set -u
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+cd "$DIR" || exit 1
+
+PORT="$(grep -E '^JARVIS_PORT=' .env 2>/dev/null | tail -1 | cut -d= -f2 | tr -d '[:space:]')"
+PORT="${PORT:-8420}"
+URL="http://127.0.0.1:${PORT}/"
+LOG="$DIR/jarvis.log"
+PIDFILE="$DIR/.jarvis.pid"
+
+as_escape() {
+  printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'
+}
+
+alert() {
+  local title msg
+  title="$(as_escape "$1")"
+  msg="$(as_escape "$2")"
+  osascript -e "display alert \"$title\" message \"$msg\"" >/dev/null 2>&1 || true
+}
+
+already_running() {
+  curl -s -m 2 "http://127.0.0.1:${PORT}/api/status" >/dev/null 2>&1
+}
+
+find_python() {
+  for candidate in python3 /usr/bin/python3 /opt/homebrew/bin/python3 /usr/local/bin/python3; do
+    if command -v "$candidate" >/dev/null 2>&1; then
+      command -v "$candidate"
+      return 0
+    fi
+  done
+  return 1
+}
+
+if ! already_running; then
+  PYTHON="$(find_python)"
+  if [ -z "$PYTHON" ]; then
+    alert "JARVIS can't start" "No python3 found on this Mac. Install Python 3 (python.org or 'brew install python3'), then try again."
+    exit 1
+  fi
+
+  if [ ! -f "$DIR/.env" ] && [ -f "$DIR/.env.example" ]; then
+    cp "$DIR/.env.example" "$DIR/.env"
+    chmod 600 "$DIR/.env"
+  fi
+
+  nohup "$PYTHON" "$DIR/agent/main.py" > "$LOG" 2>&1 &
+  echo $! > "$PIDFILE"
+
+  for _ in $(seq 1 40); do
+    already_running && break
+    sleep 0.25
+  done
+
+  if ! already_running; then
+    tail_msg="$(tail -n 5 "$LOG" 2>/dev/null)"
+    alert "JARVIS didn't start" "Check jarvis.log for details:
+${tail_msg}"
+    exit 1
+  fi
+fi
+
+open "$URL"

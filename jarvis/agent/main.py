@@ -213,6 +213,7 @@ class Handler(BaseHTTPRequestHandler):
             ".html": "text/html", ".js": "application/javascript",
             ".css": "text/css", ".json": "application/json",
             ".svg": "image/svg+xml", ".ico": "image/x-icon",
+            ".png": "image/png",
         }
         ctype = content_types.get(file_path.suffix, "application/octet-stream")
         self._send_bytes(file_path.read_bytes(), ctype)
